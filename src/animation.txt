@@ -1,0 +1,127 @@
+Smoothnes of website :-
+
+yaha par website ko smooth banane ke liye goto => https://scroll.locomotive.ca/docs/getting-started/installation
+then in terminal paste this =>  npm install locomotive-scroll
+now import and add this in App.jsx => import LocomotiveScroll from 'locomotive-scroll';
+                                      const locomotiveScroll = new LocomotiveScroll();
+then u get your website is smooth.
+
+Animation for scrollup in work.jsx :-
+
+go to site => https://motion.dev/docs/react
+open terminal paste this => npm install motion
+then import this in file  like work.jsx =>  import { useScroll } from "motion/react"
+
+Code :-
+
+ scrollYProgress.on("change", (data) => {
+        function showImages(arr) {
+            setImages((prev) =>
+                prev.map((item, index) =>
+                    arr.indexOf(index) === -1
+                        ? { ...item, isActive: false }
+                        : { ...item, isActive: true }
+                )
+            )
+        }
+
+Explanation :-  Jab user scroll karta hai, `scrollYProgress.on("change")` har scroll par chalta hai aur `showImages(arr)` function ko use karke decide karta hai kaun-si images dikhani hain. `showImages` me `arr` ek list hoti hai jisme un images ke index hote hain jo **active (show/animate)** honi chahiye. `setImages` ke andar `map` sabhi images par loop chalata hai, aur har image ka `index` check karta hai: agar woh `index` `arr` me mil jata hai to us image ka `isActive: true` kar diya jata hai, warna `isActive: false`. Is tarah har scroll change par sirf wahi images ON hoti hain jinke index `arr` me hote hain, aur baaki images OFF ho jaati hain.
+
+
+Code:- 
+
+ switch (Math.floor(data * 100)) {
+            case 0:
+                showImages([])
+                break
+            case 2:
+                showImages([0])
+                break
+            case 3:
+                showImages([0, 1])
+                break
+            case 5:
+                showImages([0, 1, 2])
+                break
+            case 6:
+                showImages([0, 1, 2, 3])
+                break
+            case 8:
+                showImages([0, 1, 2, 3, 4])
+                break
+            case 9:
+                showImages([0, 1, 2, 3, 4, 5, 6])
+                break
+        }
+    })
+
+    Explanation :- `switch case` ka kaam yeh hai ki **scroll ki percentage ke hisaab se decide kare ki kaun-kaun si images active hongi**. `scrollYProgress` hume 0 se 1 ke beech decimal value deta hai, isliye `data * 100` karke use 0–100 range me laya jata hai aur `Math.floor` decimal hata deta hai. Ab jab scroll kisi particular number (jaise 2, 3, 5, 6…) par pahunchta hai, `switch` ka matching `case` chal jata hai aur us case me `showImages([...])` call hota hai. `showImages` ko diye gaye array me jitne index hote hain, utni images `isActive: true` ho jaati hain aur baaki sab `false`. Is tarah scroll karte-karte pehle koi image nahi dikhti, phir ek-ek karke images add hoti jaati hain, aur poori animation ek **scroll-based timeline** ki tarah kaam karti hai.
+
+
+image change when mouse enter Products.jsx :-
+
+Explanation :- Is animation ka core idea **hover ke saath video switch karna**, bina page reload aur bina abruptly change ke, balki smooth slide ke through hai. Jab user kisi product title par mouse le jaata hai, `onMouseEnter` ke through `mover(count)` call hota hai, jo us product ka index (`0, 1, 2, 3`) leta hai aur usse `20` se multiply karke `pos` state me store kar deta hai; yeh `20rem` isliye hai kyunki har product section ki height 20rem rakhi gayi hai. Ab `pos` animation ka reference ban jaata hai. Bahar wala `motion.div` (video window) apni `y` position ko `pos` ke hisaab se move karta hai, jisse video window screen par upar-neeche slide hoti hai aur hamesha hovered product ke level par align ho jaati hai. Iske andar saare videos ek ke niche ek vertically stacked hain, aur har inner `motion.div` apni position `-pos` se move karta hai, matlab window aur content opposite direction me move karte hain; isi wajah se ek **mask / reveal effect** banta hai, jisme lagta hai ki sirf video change ho rahi hai, na ki poora container. `framer-motion` ke `animate` aur `transition` smooth easing ke saath movement ko natural banate hain, isliye hover karte hi relevant video seamlessly slide hoke dikhne lagti hai, aur overall animation premium aur interactive feel deti hai.
+
+
+simple Explanation :- 
+Ekdum simple socho 🧠
+Scene 🎬
+
+Left side: product ke naam (Arqitel, TTR, Yahoo…)
+
+Right side: ek TV screen
+
+TV ke andar 4 videos ek ke niche ek lage hue hain
+
+TV ek hi jagah hai, videos slide hoke change hoti hain
+
+Ab step-by-step, bina code ke 👇
+1️⃣ pos = “TV ko kitna upar-neeche le jana hai”
+
+pos ek number hai
+
+Jab tum pehle product par hover karte ho → pos = 0
+
+Doosre par → pos = 20
+
+Teesre par → pos = 40
+
+Bas itna.
+
+2️⃣ Hover karte hi kya hota hai?
+
+Tum mouse le gaye kisi product par
+
+Code bolta hai:
+👉 “ok, ab TV ko yahan le jao”
+
+Isliye video change hoti dikhti hai.
+
+3️⃣ Bahar wala box (window)
+
+Yeh TV ka frame hai
+
+Yeh upar-neeche slide hota hai
+
+Taaki sahi video ke saamne aa jaaye
+
+Matlab:
+
+TV hi move kar raha hai
+
+4️⃣ Andar wale videos
+
+Saare videos ek ke niche ek lage hain
+
+Jab TV upar jaata hai, videos ulta neeche slide hoti hain
+
+Isse kya hota hai?
+👉 Lagta hai sirf video change ho rahi hai, TV same jagah hai
+
+🎩 Magic yahin hai.
+
+Ek line me pura logic (sabse easy 💡)
+
+Hover → number change (pos) → TV slide → sahi video dikh jaati hai
+
+Bas. Koi rocket science nahi
